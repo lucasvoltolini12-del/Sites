@@ -20,7 +20,10 @@ for (const [name, m] of Object.entries(manifest)) {
 
 const CSS = fs.readFileSync(path.join(DIST, 'assets/css/styles.css'), 'utf8')
   .replace(/url\((["']?)\.\.\/fonts\/([a-z0-9-]+\.woff2)\1\)/g, (_, q, f) => `url(${b64(path.join(DIST, 'assets/fonts', f), 'font/woff2')})`)
-  .replace('@view-transition{navigation:auto}', '');
+  .replace('@view-transition{navigation:auto}', '')
+  + '\n.pv-strip{position:fixed;inset:0 0 auto 0;height:24px;z-index:60;background:#0E1F2B;color:#fff;font:600 11px/24px var(--f-label);letter-spacing:.12em;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden}.hdr{top:24px}';
+// Franja fija: deja claro que es una propuesta y no el sitio del lodge.
+const STRIP = { es: 'Propuesta de rediseño · no es el sitio oficial', pt: 'Proposta de redesign · não é o site oficial', en: 'Redesign proposal · not the official site' };
 const JS = fs.readFileSync(path.join(DIST, 'assets/js/app.js'), 'utf8');
 if (/<\/script/i.test(JS) || /<\/style/i.test(CSS)) throw new Error('El JS o el CSS contienen una etiqueta de cierre: no se pueden incrustar.');
 
@@ -42,6 +45,7 @@ for (const lang of ['es', 'pt', 'en']) {
     h = h.replace(/<link rel="(?:preload|icon|canonical|alternate)"[^>]*>\n?/g, '')
       .replace(/<link rel="stylesheet"[^>]*>/, '<style>%%CSS%%</style>')
       .replace(/<script src="[^"]*app\.js[^"]*"[^>]*><\/script>/, '<script>%%JS%%</script><script>%%NAV%%</script>')
+      .replace(/<body([^>]*)>/, (m) => `${m}<div class="pv-strip">${STRIP[lang]}</div>`)
       .replace(/ (?:srcset|sizes)="[^"]*"/g, '')
       .replace(/\.\.\/assets\/img\/([a-z0-9-]+?)-\d+\.webp/g, '%%IMG:$1%%');
     for (const tok of ['%%CSS%%', '%%JS%%', '%%NAV%%']) if (!h.includes(tok)) throw new Error(`${lang}/${file}: falta ${tok}`);
@@ -60,5 +64,5 @@ document.open();document.write(h);document.close();
 if(hash){var t=document.getElementById(hash.slice(1));if(t){t.scrollIntoView();return}}scrollTo(0,0)};
 var l=(navigator.language||'es').slice(0,2).toLowerCase();window.__cslGo((l==='pt'||l==='en'?l:'es')+'/index');`;
 
-fs.writeFileSync(OUT, `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Castor Ski Lodge · vista previa</title></head><body><script>${boot}</script></body></html>`);
+fs.writeFileSync(OUT, `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Castor Ski Lodge · proposta de redesign (não oficial)</title><meta name="claude:search" content="Unofficial redesign proposal for a ski lodge website, shown as a clickable prototype in Spanish, Portuguese and English. Browse the home page, cabins, dining, spa, activities, help and an availability request form. Photo-led layout that shifts from a cold snowy palette to a warm fireside one, with a draggable window comparing outside and inside. Also called a website mockup or concept site."></head><body><script>${boot}</script></body></html>`);
 console.log(`${Object.keys(PAGES).length} páginas en ${OUT} (${(fs.statSync(OUT).size / 1048576).toFixed(1)} MB)`);

@@ -56,7 +56,7 @@ export default {
     findLabel: 'Cabins', findTitle: 'How many <em>of you</em>?', findLead: 'Pick your group size and we will show the cabin that fits.',
     minus: 'One guest fewer', plus: 'One guest more', see: 'See this cabin', ask: 'Ask about this cabin',
     incLabel: 'Included in the rate', incTitle: 'You arrive and it is <em>all taken care of</em>.', incLead: 'Your stay already includes transfers, half board and access to the resort facilities.',
-    expLabel: 'Experiences', expTitle: 'What happens once the <em>boots come off</em>.',
+    expLabel: 'Experiences', expTitle: 'After skiing',
     exp: [
       { slug: 'gastronomia', img: 'cordero', title: 'Morada del Águila', text: 'Fuegian lamb roasted over lenga fire, king crab and Patagonian toothfish by the fireplace.' },
       { slug: 'spa', img: 'jacuzzi-out', title: 'A spa facing the mountain', text: 'In-out pool, two hot tubs, saunas and massages in the Alpino building.' },

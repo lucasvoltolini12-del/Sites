@@ -56,7 +56,7 @@ export default {
     findLabel: 'Cabañas', findTitle: '¿Cuántos <em>son</em>?', findLead: 'Elegí la cantidad de personas y te mostramos la cabaña que les corresponde.',
     minus: 'Una persona menos', plus: 'Una persona más', see: 'Ver esta cabaña', ask: 'Consultar esta cabaña',
     incLabel: 'Incluido en la tarifa', incTitle: 'Llegás y está <em>todo resuelto</em>.', incLead: 'El alojamiento ya incluye traslados, media pensión y el acceso a los espacios del complejo.',
-    expLabel: 'Experiencias', expTitle: 'Lo que pasa cuando te <em>sacás las botas</em>.',
+    expLabel: 'Experiencias', expTitle: 'Después de esquiar',
     exp: [
       { slug: 'gastronomia', img: 'cordero', title: 'Morada del Águila', text: 'Cordero fueguino a la cruz, centolla y merluza negra junto al hogar a leña.' },
       { slug: 'spa', img: 'jacuzzi-out', title: 'Spa con vista al cerro', text: 'Pileta in-out, dos jacuzzis, saunas y masajes en el edificio Alpino.' },

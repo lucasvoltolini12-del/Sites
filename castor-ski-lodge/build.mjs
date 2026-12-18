@@ -88,7 +88,7 @@ function passBlock(t) {
 <p class="pass-line">${p.access}</p>
 <div class="pass-foot"><span class="label">${p.priority}</span><span class="pass-chip" aria-hidden="true"></span></div>
 </div></div>
-<div class="pass-copy">${label(p.label)}<h2 class="h2 rv">${p.title}</h2><p class="lead rv">${p.text}</p><div class="rv">${list(p.items)}</div></div></div>`;
+<div class="pass-copy"><h2 class="h2 rv">${p.title}</h2><p class="lead rv">${p.text}</p><div class="rv">${list(p.items)}</div></div></div>`;
 }
 
 function ctaBand(t) {
@@ -128,12 +128,12 @@ ${list(tc.groups.flatMap((g) => g[1]).slice(1, 5))}
 <section class="stats wrap" data-tone="cold" aria-label="Castor Ski Lodge"><dl>${h.stats.map(([n, l], i) => `<div class="rv" style="--i:${i}"><dt>${l}</dt><dd>${n}</dd></div>`).join('')}</dl></section>
 
 <section class="intro wrap" data-tone="cold">
-<div class="intro-copy">${label(h.introLabel)}<h2 class="h2 rv">${h.introTitle}</h2><p class="lead rv">${h.introText}</p><p class="rv"><a class="link" href="${href('lodge')}" data-vt>${t.nav.lodge}${ICON.arrow}</a></p></div>
+<div class="intro-copy"><h2 class="h2 rv">${h.introTitle}</h2><p class="lead rv">${h.introText}</p><p class="rv"><a class="link" href="${href('lodge')}" data-vt>${t.nav.lodge}${ICON.arrow}</a></p></div>
 <div class="intro-media"><figure class="rv-img frame a" data-parallax="-0.06">${img(t, 'cabin-forest', { sizes: '(min-width: 900px) 34vw, 70vw' })}</figure><figure class="rv-img frame b" data-parallax="0.08">${img(t, 'path-sun', { sizes: '(min-width: 900px) 22vw, 46vw' })}</figure></div>
 </section>
 
 <section class="win" data-tone="cold" data-ventanal-section>
-<div class="wrap">${head(h.winLabel, h.winTitle, h.winLead)}</div>
+<div class="wrap">${head('', h.winTitle, h.winLead)}</div>
 <div class="wrap win-stage rv">
 <div class="ventanal" data-ventanal style="--pos:50%">
 <div class="v-pane v-out">${img(t, 'cabin-front', { sizes: '(min-width: 1200px) 1100px, 100vw' })}</div>
@@ -146,20 +146,20 @@ ${list(tc.groups.flatMap((g) => g[1]).slice(1, 5))}
 </div></section>
 
 <section class="finder" data-tone="cold" id="cabanas">
-<div class="wrap">${head(h.findLabel, h.findTitle, h.findLead)}
+<div class="wrap">${head('', h.findTitle, h.findLead)}
 <div class="stepper rv" data-finder-stepper><button type="button" data-step="-1" aria-label="${esc(h.minus)}">${ICON.minus}</button><output id="finder-n" aria-live="polite"><b>4</b> <span>${t.ui.people}</span></output><button type="button" data-step="1" aria-label="${esc(h.plus)}">${ICON.plus}</button></div>
 <div class="fcards" data-finder>${cabinCards}</div><p class="note rv">${t.cabins.all}</p></div></section>
 
-<section class="incl" data-tone="warm"><div class="wrap">${head(h.incLabel, h.incTitle, h.incLead)}${includedBlock(t)}</div>
+<section class="incl" data-tone="warm"><div class="wrap">${head('', h.incLabel, h.incLead)}${includedBlock(t)}</div>
 <div class="wrap">${passBlock(t)}</div></section>
 
-<section class="exp" data-tone="cold"><div class="wrap">${head(h.expLabel, h.expTitle)}
-<div class="exp-grid">${h.exp.map((e, i) => `<a class="xcard rv-img" style="--i:${i}" href="${href(e.slug)}" data-vt>${img(t, e.img, { sizes: '(min-width: 900px) 32vw, 92vw' })}<span class="xcard-body"><span class="label">${t.nav[e.slug]}</span><b class="h3">${e.title}</b><span class="xcard-text">${e.text}</span><span class="link">${t.ui.more}${ICON.arrow}</span></span></a>`).join('')}</div></div></section>
+<section class="exp" data-tone="cold"><div class="wrap">${head('', h.expTitle)}
+<div class="exp-grid">${h.exp.map((e, i) => `<a class="xcard rv-img" style="--i:${i}" href="${href(e.slug)}" data-vt>${img(t, e.img, { sizes: '(min-width: 900px) 32vw, 92vw' })}<span class="xcard-body"><b class="h3">${e.title}</b><span class="xcard-text">${e.text}</span><span class="link">${t.ui.more}${ICON.arrow}</span></span></a>`).join('')}</div></div></section>
 
-<section class="day" data-tone="warm"><div class="wrap">${head(h.dayLabel, h.dayTitle)}</div>
+<section class="day" data-tone="warm"><div class="wrap">${head('', h.dayLabel)}</div>
 <ol class="day-strip">${h.day.map(([time, title, text], i) => `<li class="rv" style="--i:${i};--k:${(i / (h.day.length - 1)).toFixed(2)}"><span class="day-time">${time}</span><b class="h3">${title}</b><span>${text}</span></li>`).join('')}</ol></section>
 
-<section class="where wrap" data-tone="cold"><div>${head(h.whereLabel, h.whereTitle, h.whereText)}
+<section class="where wrap" data-tone="cold"><div>${head('', h.whereTitle, h.whereText)}
 <p class="rv addr">${ICON.pin}<span>${t.ui.address}</span></p>
 <p class="rv"><a class="btn btn-line" href="${MAPS}" target="_blank" rel="noopener">${t.ui.maps}<span class="sr"> (${t.ui.external})</span>${ICON.arrow}</a></p></div>
 <div class="route rv" aria-hidden="true"><div class="route-line"><i></i></div><div class="route-a"><b>Ushuaia</b><span>km 0</span></div><div class="route-mid">${ICON.chair}<span>Ruta 3</span></div><div class="route-b"><b>Castor Ski Lodge</b><span>km 26</span></div></div></section>
@@ -169,9 +169,9 @@ ${ctaBand(t)}`;
   lodge(t) {
     const p = t.lodge;
     return `${pageHero(t, 'lodge', p, 'aerial-1')}
-${p.blocks.map((b, i) => `<section class="split wrap${i % 2 ? ' flip' : ''}" data-tone="${b.tone || 'cold'}"><figure class="rv-img frame" data-parallax="${i % 2 ? '0.05' : '-0.05'}">${img(t, b.img, { sizes: '(min-width: 900px) 48vw, 92vw' })}</figure><div>${label(b.label)}<h2 class="h2 rv">${b.title}</h2><p class="lead rv">${b.text}</p></div></section>`).join('')}
-<section class="incl" data-tone="warm"><div class="wrap">${head(t.home.incLabel, t.home.incTitle, t.home.incLead)}${includedBlock(t)}</div><div class="wrap">${passBlock(t)}</div></section>
-<section class="split wrap" data-tone="cold"><figure class="rv-img frame" data-parallax="-0.05">${img(t, 'lockers-1', { sizes: '(min-width: 900px) 48vw, 92vw' })}</figure><div>${label(p.lockLabel)}<h2 class="h2 rv">${p.lockTitle}</h2><p class="lead rv">${p.lockText}</p><p class="rv note">${p.lockWhere}</p></div></section>
+${p.blocks.map((b, i) => `<section class="split wrap${i % 2 ? ' flip' : ''}" data-tone="${b.tone || 'cold'}"><figure class="rv-img frame" data-parallax="${i % 2 ? '0.05' : '-0.05'}">${img(t, b.img, { sizes: '(min-width: 900px) 48vw, 92vw' })}</figure><div><h2 class="h2 rv">${b.title}</h2><p class="lead rv">${b.text}</p></div></section>`).join('')}
+<section class="incl" data-tone="warm"><div class="wrap">${head('', t.home.incLabel, t.home.incLead)}${includedBlock(t)}</div><div class="wrap">${passBlock(t)}</div></section>
+<section class="split wrap" data-tone="cold"><figure class="rv-img frame" data-parallax="-0.05">${img(t, 'lockers-1', { sizes: '(min-width: 900px) 48vw, 92vw' })}</figure><div><h2 class="h2 rv">${p.lockTitle}</h2><p class="lead rv">${p.lockText}</p><p class="rv note">${p.lockWhere}</p></div></section>
 ${gallery(t, GALLERIES.lodge, p.galTitle, 'lodge')}${ctaBand(t)}`;
   },
 
@@ -213,7 +213,7 @@ ${gallery(t, GALLERIES.spa, p.galTitle, 'spa')}${ctaBand(t)}`;
     const p = t.actividades;
     return `${pageHero(t, 'actividades', p, 'aerial-rink')}
 ${p.items.map((b, i) => `<section class="split wrap${i % 2 ? ' flip' : ''}" data-tone="cold"><figure class="rv-img frame" data-parallax="${i % 2 ? '0.05' : '-0.05'}">${img(t, b.img, { sizes: '(min-width: 900px) 48vw, 92vw' })}</figure><div>${label(b.label)}<h2 class="h2 rv">${b.title}</h2><p class="lead rv">${b.text}</p></div></section>`).join('')}
-<section class="extra" data-tone="warm"><div class="wrap">${head(p.extraLabel, p.extraTitle, p.extraText)}
+<section class="extra" data-tone="warm"><div class="wrap">${head('', p.extraTitle, p.extraText)}
 <p class="rv extra-cta"><a class="btn btn-ember" href="${href('reservar')}">${t.ui.book}${ICON.arrow}</a><a class="btn btn-line" href="${CONFIG.cerro}" target="_blank" rel="noopener">${p.cerro}<span class="sr"> (${t.ui.external})</span></a></p></div></section>${ctaBand(t)}`;
   },
 

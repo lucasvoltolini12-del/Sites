@@ -115,6 +115,8 @@
       wind += (windTarget - wind) * 0.03 * dt; push *= 0.94;
       heroBottom = heroEl ? heroEl.getBoundingClientRect().bottom - 40 : 0;
       ctx.clearRect(0, 0, W, H);
+      if (heroBottom <= 0) return; // sólo sobre la foto de portada, nunca encima del texto
+      const hb = heroBottom * dpr;
       const ember = heat > 0.5, fade = Math.abs(heat - 0.5) * 2; // se apaga al cruzar de un clima al otro
       for (const p of P) {
         p.ph += 0.018 * dt;
@@ -124,13 +126,14 @@
         if (p.y > 1.03) p.y = -0.03; if (p.y < -0.03) p.y = 1.03;
         if (p.x > 1.03) p.x = -0.03; if (p.x < -0.03) p.x = 1.03;
         const x = p.x * W, y = p.y * H, r = p.r * dpr;
+        if (y > hb) continue;
+        const edge = clamp((hb - y) / (90 * dpr), 0, 1); // se desvanece al llegar a la cresta
         if (ember) {
-          const a = fade * (0.35 + 0.65 * Math.abs(Math.sin(p.ph * 2.2))) * (0.25 + p.y * 0.75);
+          const a = edge * fade * (0.35 + 0.65 * Math.abs(Math.sin(p.ph * 2.2))) * (0.25 + p.y * 0.75);
           ctx.fillStyle = `rgba(255,150,70,${(a * 0.18).toFixed(3)})`; ctx.beginPath(); ctx.arc(x, y, r * 2.6, 0, 6.28); ctx.fill();
           ctx.fillStyle = `rgba(255,196,128,${(a * 0.9).toFixed(3)})`; ctx.beginPath(); ctx.arc(x, y, r * 0.7, 0, 6.28); ctx.fill();
         } else {
-          // blanca sobre la foto de portada, azul grisácea sobre el fondo claro (ahí el blanco no se vería)
-          ctx.fillStyle = y < heroBottom * dpr ? `rgba(255,255,255,${(fade * 0.9).toFixed(3)})` : `rgba(104,146,176,${(fade * 0.38).toFixed(3)})`;
+          ctx.fillStyle = `rgba(255,255,255,${(edge * fade * 0.9).toFixed(3)})`;
           ctx.beginPath(); ctx.arc(x, y, r, 0, 6.28); ctx.fill();
         }
       }

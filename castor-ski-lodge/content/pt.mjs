@@ -56,7 +56,7 @@ export default {
     findLabel: 'Cabanas', findTitle: 'Quantas <em>pessoas</em>?', findLead: 'Escolha o número de pessoas e mostramos a cabana certa para o grupo.',
     minus: 'Uma pessoa a menos', plus: 'Uma pessoa a mais', see: 'Ver esta cabana', ask: 'Consultar esta cabana',
     incLabel: 'Incluído na tarifa', incTitle: 'Você chega e está <em>tudo resolvido</em>.', incLead: 'A hospedagem já inclui traslados, meia pensão e o acesso aos espaços do complexo.',
-    expLabel: 'Experiências', expTitle: 'O que acontece quando você <em>tira as botas</em>.',
+    expLabel: 'Experiências', expTitle: 'Depois do esqui',
     exp: [
       { slug: 'gastronomia', img: 'cordero', title: 'Morada del Águila', text: 'Cordeiro fueguino no fogo de chão, centolla e merluza negra junto à lareira.' },
       { slug: 'spa', img: 'jacuzzi-out', title: 'Spa com vista para a montanha', text: 'Piscina in-out, dois jacuzzis, saunas e massagens no edifício Alpino.' },

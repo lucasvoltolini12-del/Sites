@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   window.__csl = true;
+  // La vista previa de un solo archivo reescribe el documento al navegar: los bucles de la página anterior se detienen solos.
+  const gen = (window.__cslGen = (window.__cslGen || 0) + 1), alive = () => window.__cslGen === gen;
   const d = document, root = d.documentElement;
   const $ = (s, c = d) => c.querySelector(s);
   const $$ = (s, c = d) => [...c.querySelectorAll(s)];
@@ -50,6 +52,7 @@
   let pendingImgs = reduce ? [] : $$('.rv-img');
   function onFrame() {
     ticking = false;
+    if (!alive()) return;
     const y = scrollY, max = d.documentElement.scrollHeight - innerHeight;
     hdr.classList.toggle('solid', y > 24);
     hdr.style.setProperty('--p', max > 0 ? clamp(y / max, 0, 1).toFixed(4) : 0);
@@ -109,6 +112,7 @@
     addEventListener('scroll', () => { push = clamp((scrollY - lastY) * 0.02, -1.2, 1.2); }, { passive: true });
     let t0 = performance.now();
     const draw = (t) => {
+      if (!alive()) return;
       raf = requestAnimationFrame(draw);
       const dt = Math.min(40, t - t0) / 16.7; t0 = t;
       heat += ((isWarm() ? 1 : 0) - heat) * 0.035 * dt;
@@ -296,7 +300,7 @@
 
   /* ---------- transiciones entre páginas ---------- */
   $$('a[data-vt]').forEach((a) => a.addEventListener('click', () => { const im = $('img', a); if (im) im.style.viewTransitionName = 'page-hero'; }));
-  if (!('CSSViewTransitionRule' in window) && !reduce) {
+  if ((window.__cslPreview || !('CSSViewTransitionRule' in window)) && !reduce) {
     const veil = d.createElement('div'); veil.className = 'veil'; veil.setAttribute('aria-hidden', 'true'); d.body.append(veil);
     d.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href]');
@@ -311,7 +315,7 @@
   /* ---------- solicitud de reserva ---------- */
   const form = $('[data-book]');
   if (form) {
-    const B = I.book, f = form.elements, qs = new URLSearchParams(location.search);
+    const B = I.book, f = form.elements, qs = new URLSearchParams(window.__cslSearch != null ? window.__cslSearch : location.search);
     const iso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     const parse = (s) => { const [y, m, dd] = s.split('-').map(Number); return new Date(y, m - 1, dd); };
     const today = new Date(); f.in.min = iso(today);

@@ -15,6 +15,15 @@ python3 -m http.server 8765 -d dist # o cualquier servidor estático
 `dist/` ya está generado en el repositorio, así que también se puede subir tal cual
 a cualquier hosting estático.
 
+### Vista previa en un solo archivo
+
+```bash
+node tools/preview.mjs            # escribe preview.html (~4 MB)
+```
+
+Empaqueta las 25 páginas, los estilos, las fuentes y las fotos en un único HTML que se abre
+con doble clic, sin servidor. Sirve para revisar o mandar la propuesta; no reemplaza a `dist/`.
+
 ## Estructura
 
 | Ruta | Qué es |
@@ -25,6 +34,7 @@ a cualquier hosting estático.
 | `content/images.json` | Manifiesto de fotos (lo escribe `tools/images.py`) |
 | `src/styles.css`, `src/app.js` | Estilos e interacciones |
 | `tools/images.py` | Convierte las fotos originales a WebP en varios anchos |
+| `tools/preview.mjs` | Empaqueta `dist/` en un solo HTML para revisar sin servidor |
 | `dist/` | Sitio generado |
 
 ## Configuración (`CONFIG` en `build.mjs`)
